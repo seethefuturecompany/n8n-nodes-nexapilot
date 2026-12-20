@@ -1,0 +1,51 @@
+{
+  "name": "n8n-nodes-nexapilot",
+  "version": "1.0.0",
+  "description": "Official n8n community node for NexaPilot B2B accounts receivable automation (overdue invoices, customers, partial payments, and payment promises).",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "nexapilot",
+    "accounts-receivable",
+    "invoicing",
+    "collections",
+    "quickbooks",
+    "xero",
+    "odoo"
+  ],
+  "license": "MIT",
+  "homepage": "https://nexapilot.xyz/developers",
+  "author": {
+    "name": "Ömer Faruk Duran",
+    "email": "omer@nexapilot.xyz",
+    "url": "https://nexapilot.xyz"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/seethefuturecompany/n8n-nodes-nexapilot.git"
+  },
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc && node -e \"const fs=require('fs');fs.mkdirSync('dist/nodes/NexaPilot',{recursive:true});fs.copyFileSync('nodes/NexaPilot/nexapilot.svg','dist/nodes/NexaPilot/nexapilot.svg')\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/NexaPilotApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/NexaPilot/NexaPilot.node.js"
+    ]
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "devDependencies": {
+    "n8n-workflow": "^1.82.0",
+    "typescript": "^5.7.0"
+  }
+}
